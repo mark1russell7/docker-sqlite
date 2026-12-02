@@ -20,7 +20,7 @@ importers:
         version: 3.1.0
       '@mark1russell7/cue':
         specifier: github:mark1russell7/cue#main
-        version: https://codeload.github.com/mark1russell7/cue/tar.gz/c636e1bfb55c7460adf664c63bc339dd9149bf9b
+        version: https://codeload.github.com/mark1russell7/cue/tar.gz/a69bff9266df1439fc09acc71333403e6f88b2aa
       '@types/node':
         specifier: ^22.0.0
         version: 22.19.11
@@ -41,7 +41,7 @@ importers:
         version: link:..
       '@mark1russell7/site-pages':
         specifier: ^0.8.0
-        version: 0.8.10
+        version: 0.8.11
       sql.js:
         specifier: ^1.14.2
         version: 1.16.0
@@ -193,8 +193,8 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
-  '@mark1russell7/cue@https://codeload.github.com/mark1russell7/cue/tar.gz/c636e1bfb55c7460adf664c63bc339dd9149bf9b':
-    resolution: {tarball: https://codeload.github.com/mark1russell7/cue/tar.gz/c636e1bfb55c7460adf664c63bc339dd9149bf9b}
+  '@mark1russell7/cue@https://codeload.github.com/mark1russell7/cue/tar.gz/a69bff9266df1439fc09acc71333403e6f88b2aa':
+    resolution: {tarball: https://codeload.github.com/mark1russell7/cue/tar.gz/a69bff9266df1439fc09acc71333403e6f88b2aa}
     version: 2.1.5
     engines: {node: '>=22'}
     hasBin: true
@@ -207,8 +207,8 @@ packages:
     resolution: {integrity: sha512-0L075rT+toD6edxEwDdZHiFzHP4+dJrI64Pw5gh9V33VwCfNRUMQY90AooDpMgVcC9cuxHNXegDLSOYU9ZMIlA==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/site-pages@0.8.10':
-    resolution: {integrity: sha512-FWY5x3byJCL6JzvgWNtBfrIl0cYtGL0AszJeZ3FRGu4s9djx34+sHe6kjsdmYZ/6rdJugrUHVNhMoFhISPOKvQ==}
+  '@mark1russell7/site-pages@0.8.11':
+    resolution: {integrity: sha512-luVTPitir51SIA0h/nwtepofwaRH+ZCKUP0GGcHvh1pcTMiHZeB42iYA935iYUp0/hHqdf2Y3q1I/ndBpVzPoQ==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -920,7 +920,7 @@ snapshots:
 
   '@mark1russell7/cue@2.1.5': {}
 
-  '@mark1russell7/cue@https://codeload.github.com/mark1russell7/cue/tar.gz/c636e1bfb55c7460adf664c63bc339dd9149bf9b': {}
+  '@mark1russell7/cue@https://codeload.github.com/mark1russell7/cue/tar.gz/a69bff9266df1439fc09acc71333403e6f88b2aa': {}
 
   '@mark1russell7/rigor-generators@0.1.16': {}
 
@@ -928,7 +928,7 @@ snapshots:
     dependencies:
       '@mark1russell7/rigor-generators': 0.1.16
 
-  '@mark1russell7/site-pages@0.8.10':
+  '@mark1russell7/site-pages@0.8.11':
     dependencies:
       '@mark1russell7/rigor-statistics': 0.2.4
 
