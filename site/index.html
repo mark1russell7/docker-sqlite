@@ -203,7 +203,7 @@ const migrations = [
 await withConnection({ dbPath: "./data/app.db" }, (db) =&gt; {
   runMigrations(db, migrations);
   execute(db, "INSERT INTO users (name) VALUES (?)", ["Ada"]);
-  console.log(query(db, "SELECT * FROM users").rows);
+  const users = query(db, "SELECT * FROM users").rows;
 });</code></pre>
             <button type="button" class="copy" data-copy="sample">Copy</button>
           </div>

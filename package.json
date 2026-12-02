@@ -37,11 +37,13 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     },
     "./pure": {
       "types": "./dist/pure.d.ts",
-      "import": "./dist/pure.js"
+      "import": "./dist/pure.js",
+      "default": "./dist/pure.js"
     },
     "./docker-compose.yml": "./docker-compose.yml",
     "./schema/*": "./schema/*",
@@ -61,10 +63,12 @@
   ],
   "scripts": {
     "build": "tsc -b",
-    "typecheck": "tsc --noEmit && pnpm --filter @docker-sqlite/site run typecheck",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json && pnpm --filter @docker-sqlite/site run typecheck",
     "clean": "rm -rf dist .tsbuildinfo",
     "prepare": "npm run build",
-    "test": "vitest run && pnpm --filter @docker-sqlite/site run test"
+    "test": "vitest run && pnpm --filter @docker-sqlite/site run test",
+    "check:conventions": "conventions check",
+    "check:api": "api-report check"
   },
   "dependencies": {
     "@types/sql.js": "^1.4.11",
@@ -72,7 +76,9 @@
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",
-    "@mark1russell7/cue": "github:mark1russell7/cue#main",
+    "@mark1russell7/api-report": "^0.5.0",
+    "@mark1russell7/conventions": "^0.60.1",
+    "@mark1russell7/cue": "^2.1.5",
     "@types/node": "^26.0.0",
     "@vitest/coverage-v8": "^4.1.11",
     "typescript": "^5.9.3",
@@ -90,5 +96,18 @@
     "onlyBuiltDependencies": [
       "@mark1russell7/cue"
     ]
+  },
+  "conventions": {
+    "rules": {
+      "no-build-output": {
+        "off": "git installs of this package (github: refs) use the dist/ that git keeps"
+      },
+      "typed-scripts": {
+        "generated": [
+          "dist/**"
+        ],
+        "reason": "dist/ is the build output of src/, kept in git for git installs"
+      }
+    }
   }
 }
