@@ -73,7 +73,7 @@
   "devDependencies": {
     "@changesets/cli": "^3.1.0",
     "@mark1russell7/cue": "github:mark1russell7/cue#main",
-    "@types/node": "^22.0.0",
+    "@types/node": "^26.0.0",
     "@vitest/coverage-v8": "^4.1.11",
     "typescript": "^5.9.3",
     "vitest": "^4.1.11"
