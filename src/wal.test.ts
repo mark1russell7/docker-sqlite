@@ -27,7 +27,7 @@ type NodeDatabaseClass = new (path: string, options?: { readOnly?: boolean }) =>
 async function loadNodeSqlite(): Promise<NodeDatabaseClass | null> {
   try {
     const sqlite = (await import("node:sqlite")) as unknown as Record<string, NodeDatabaseClass | undefined>;
-    return sqlite.Database ?? sqlite.DatabaseSync ?? null;
+    return sqlite["Database"] ?? sqlite["DatabaseSync"] ?? null;
   } catch {
     return null;
   }
