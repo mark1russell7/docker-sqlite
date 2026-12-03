@@ -1,5 +1,12 @@
 # Change history
 
+## 0.3.4
+
+### Patch Changes
+
+- 863180f: Each entry of `exports` has a `default` condition, so a resolver with no `import` condition finds the entry. CI runs the conventions check, and the typecheck examines the tests.
+- 7fa7338: An automated dependency update changes the shipped files, so this PATCH ships them.
+
 ## 0.3.3
 
 ### Deprecations
