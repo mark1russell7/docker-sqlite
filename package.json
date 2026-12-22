@@ -92,11 +92,6 @@
     "access": "public",
     "provenance": true
   },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "@mark1russell7/cue"
-    ]
-  },
   "conventions": {
     "rules": {
       "no-build-output": {
