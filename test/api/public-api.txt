@@ -6,43 +6,43 @@
 
 ## . (dist/index.d.ts): names
 
-type ConnectionCallback: dist/types.d.ts#ConnectionCallback
-type ConnectionConfig: dist/types.d.ts#ConnectionConfig
+type ConnectionCallback: .#ConnectionCallback
+type ConnectionConfig: .#ConnectionConfig
 type Database: sql.js#Database (external)
-DatabaseFileChangedError: dist/connect.d.ts#DatabaseFileChangedError
-type ExecuteResult: dist/types.d.ts#ExecuteResult
-type Migration: dist/types.d.ts#Migration
-type MigrationStatus: dist/types.d.ts#MigrationStatus
-type QueryResult: dist/types.d.ts#QueryResult
-WalFileInUseError: dist/connect.d.ts#WalFileInUseError
-createConnection: dist/connect.d.ts#createConnection
-createMigration: dist/migrate.d.ts#createMigration
-execMultiple: dist/query.d.ts#execMultiple
-execute: dist/query.d.ts#execute
-getMigrationStatus: dist/migrate.d.ts#getMigrationStatus
-lastInsertRowId: dist/query.d.ts#lastInsertRowId
-query: dist/query.d.ts#query
-rollbackMigration: dist/migrate.d.ts#rollbackMigration
-runMigrations: dist/migrate.d.ts#runMigrations
-tableExists: dist/query.d.ts#tableExists
-withConnection: dist/connect.d.ts#withConnection
+DatabaseFileChangedError: .#DatabaseFileChangedError
+type ExecuteResult: .#ExecuteResult
+type Migration: .#Migration
+type MigrationStatus: .#MigrationStatus
+type QueryResult: .#QueryResult
+WalFileInUseError: .#WalFileInUseError
+createConnection: .#createConnection
+createMigration: .#createMigration
+execMultiple: .#execMultiple
+execute: .#execute
+getMigrationStatus: .#getMigrationStatus
+lastInsertRowId: .#lastInsertRowId
+query: .#query
+rollbackMigration: .#rollbackMigration
+runMigrations: .#runMigrations
+tableExists: .#tableExists
+withConnection: .#withConnection
 
 ## ./pure (dist/pure.d.ts): names
 
 type Database: sql.js#Database (external)
-type ExecuteResult: dist/types.d.ts#ExecuteResult
-type Migration: dist/types.d.ts#Migration
-type MigrationStatus: dist/types.d.ts#MigrationStatus
-type QueryResult: dist/types.d.ts#QueryResult
-createMigration: dist/migrate.d.ts#createMigration
-execMultiple: dist/query.d.ts#execMultiple
-execute: dist/query.d.ts#execute
-getMigrationStatus: dist/migrate.d.ts#getMigrationStatus
-lastInsertRowId: dist/query.d.ts#lastInsertRowId
-query: dist/query.d.ts#query
-rollbackMigration: dist/migrate.d.ts#rollbackMigration
-runMigrations: dist/migrate.d.ts#runMigrations
-tableExists: dist/query.d.ts#tableExists
+type ExecuteResult: .#ExecuteResult
+type Migration: .#Migration
+type MigrationStatus: .#MigrationStatus
+type QueryResult: .#QueryResult
+createMigration: .#createMigration
+execMultiple: .#execMultiple
+execute: .#execute
+getMigrationStatus: .#getMigrationStatus
+lastInsertRowId: .#lastInsertRowId
+query: .#query
+rollbackMigration: .#rollbackMigration
+runMigrations: .#runMigrations
+tableExists: .#tableExists
 
 ## ./docker-compose.yml: no declaration file for ./docker-compose.yml
 
@@ -54,71 +54,27 @@ file ./schema/logs.sql: schema/logs.sql
 
 ## Declarations
 
-### dist/connect.d.ts#DatabaseFileChangedError
+### .#ConnectionCallback
+export type ConnectionCallback<T> = (db: Database) => T | Promise<T>;
+
+### .#ConnectionConfig
+export interface ConnectionConfig {
+    dbPath: string;
+}
+
+### .#DatabaseFileChangedError
 export declare class DatabaseFileChangedError extends Error {
     readonly code = "DATABASE_FILE_CHANGED";
     readonly dbPath: string;
     constructor(dbPath: string);
 }
 
-### dist/connect.d.ts#WalFileInUseError
-export declare class WalFileInUseError extends Error {
-    readonly code = "WAL_FILE_IN_USE";
-    readonly dbPath: string;
-    readonly sideFile: string;
-    constructor(dbPath: string, sideFile: string);
-}
-
-### dist/connect.d.ts#createConnection
-export declare function createConnection(config: ConnectionConfig): Promise<{
-    db: Database;
-    save: () => Promise<void>;
-}>;
-
-### dist/connect.d.ts#withConnection
-export declare function withConnection<T>(config: ConnectionConfig, fn: ConnectionCallback<T>): Promise<T>;
-
-### dist/migrate.d.ts#createMigration
-export declare function createMigration(version: number, description: string, up: string, down?: string): Migration;
-
-### dist/migrate.d.ts#getMigrationStatus
-export declare function getMigrationStatus(db: Database, migrations: Migration[]): MigrationStatus;
-
-### dist/migrate.d.ts#rollbackMigration
-export declare function rollbackMigration(db: Database, migrations: Migration[]): Migration | null;
-
-### dist/migrate.d.ts#runMigrations
-export declare function runMigrations(db: Database, migrations: Migration[]): Migration[];
-
-### dist/query.d.ts#execMultiple
-export declare function execMultiple(db: Database, sql: string): void;
-
-### dist/query.d.ts#execute
-export declare function execute(db: Database, sql: string, params?: unknown[]): ExecuteResult;
-
-### dist/query.d.ts#lastInsertRowId
-export declare function lastInsertRowId(db: Database): number;
-
-### dist/query.d.ts#query
-export declare function query<T = Record<string, unknown>>(db: Database, sql: string, params?: unknown[]): QueryResult<T>;
-
-### dist/query.d.ts#tableExists
-export declare function tableExists(db: Database, tableName: string): boolean;
-
-### dist/types.d.ts#ConnectionCallback
-export type ConnectionCallback<T> = (db: Database) => T | Promise<T>;
-
-### dist/types.d.ts#ConnectionConfig
-export interface ConnectionConfig {
-    dbPath: string;
-}
-
-### dist/types.d.ts#ExecuteResult
+### .#ExecuteResult
 export interface ExecuteResult {
     changes: number;
 }
 
-### dist/types.d.ts#Migration
+### .#Migration
 export interface Migration {
     version: number;
     description: string;
@@ -126,15 +82,59 @@ export interface Migration {
     down?: string;
 }
 
-### dist/types.d.ts#MigrationStatus
+### .#MigrationStatus
 export interface MigrationStatus {
     currentVersion: number;
     appliedMigrations: number[];
     pendingMigrations: Migration[];
 }
 
-### dist/types.d.ts#QueryResult
+### .#QueryResult
 export interface QueryResult<T = Record<string, unknown>> {
     columns: string[];
     rows: T[];
 }
+
+### .#WalFileInUseError
+export declare class WalFileInUseError extends Error {
+    readonly code = "WAL_FILE_IN_USE";
+    readonly dbPath: string;
+    readonly sideFile: string;
+    constructor(dbPath: string, sideFile: string);
+}
+
+### .#createConnection
+export declare function createConnection(config: ConnectionConfig): Promise<{
+    db: Database;
+    save: () => Promise<void>;
+}>;
+
+### .#createMigration
+export declare function createMigration(version: number, description: string, up: string, down?: string): Migration;
+
+### .#execMultiple
+export declare function execMultiple(db: Database, sql: string): void;
+
+### .#execute
+export declare function execute(db: Database, sql: string, params?: unknown[]): ExecuteResult;
+
+### .#getMigrationStatus
+export declare function getMigrationStatus(db: Database, migrations: Migration[]): MigrationStatus;
+
+### .#lastInsertRowId
+export declare function lastInsertRowId(db: Database): number;
+
+### .#query
+export declare function query<T = Record<string, unknown>>(db: Database, sql: string, params?: unknown[]): QueryResult<T>;
+
+### .#rollbackMigration
+export declare function rollbackMigration(db: Database, migrations: Migration[]): Migration | null;
+
+### .#runMigrations
+export declare function runMigrations(db: Database, migrations: Migration[]): Migration[];
+
+### .#tableExists
+export declare function tableExists(db: Database, tableName: string): boolean;
+
+### .#withConnection
+export declare function withConnection<T>(config: ConnectionConfig, fn: ConnectionCallback<T>): Promise<T>;
